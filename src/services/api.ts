@@ -112,12 +112,15 @@ export async function deletarEvento(id: number, token: string): Promise<void> {
   }
 }
 
-export async function listarEventos(token: string) {
-  const response = await fetch(`${BASE_URL}/eventos`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+export async function listarEventos(token: string, adminId: number) {
+  const response = await fetch(
+    `${BASE_URL}/eventos/admin/${adminId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
 
   if (!response.ok) {
     throw new Error("Erro ao buscar eventos");

@@ -33,25 +33,26 @@ export default function Eventos() {
     carregarDados();
   }, []);
 
-  async function carregarDados() {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+async function carregarDados() {
+  const token = localStorage.getItem("token");
+  if (!token) return;
 
-    try {
-      const email = localStorage.getItem("email");
-      if (email) {
-        const admin = await buscarAdminPorEmail(email, token);
-        setAdminId(admin.id);
-      }
+  try {
+    const email = localStorage.getItem("email");
+    if (!email) return;
 
-      const lista = await listarEventos(token);
-      setEventos(lista);
-    } catch (error) {
-      console.error("Erro ao carregar dados:", error);
-    } finally {
-      setCarregando(false);
-    }
+    const admin = await buscarAdminPorEmail(email, token);
+    setAdminId(admin.id);
+
+    const lista = await listarEventos(token, admin.id);
+    setEventos(lista);
+  } catch (error) {
+    console.error("Erro ao carregar dados:", error);
+  } finally {
+    setCarregando(false);
   }
+}
+
 
   function abrirModalAdicionar() {
     setEditandoId(null);
